@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Результаты опроса{% endblock %}
+{% block content %}
+    <h2>{{ poll.question }}</h2>
+    <p><strong>Всего голосов:</strong> {{ total_votes }}</p>
+    <ul>
+        {% for opt in options %}
+            <li>{{ opt.text }} — {{ opt.votes }} голосов ({{ opt.percent }}%)</li>
+        {% endfor %}
+    </ul>
+    <a href="{{ url_for('poll', poll_id=poll.id) }}">← Назад к голосованию</a>
+{% endblock %}

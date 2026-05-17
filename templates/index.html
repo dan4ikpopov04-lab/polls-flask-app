@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+    <h2>Список опросов</h2>
+    {% if polls %}
+        <ul>
+        {% for poll in polls %}
+            <li>
+                <strong>{{ poll.question }}</strong> ({{ poll.created.strftime('%Y-%m-%d %H:%M') }})
+                <a href="{{ url_for('poll', poll_id=poll.id) }}">Голосовать</a> |
+                <a href="{{ url_for('results', poll_id=poll.id) }}">Результаты</a> |
+                <form method="post" action="{{ url_for('delete_poll', poll_id=poll.id) }}" style="display:inline;">
+                    <button type="submit" onclick="return confirm('Удалить опрос?');">Удалить</button>
+                </form>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Пока нет опросов. <a href="{{ url_for('create_poll') }}">Создайте первый!</a></p>
+    {% endif %}
+{% endblock %}

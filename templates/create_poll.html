@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Создать опрос{% endblock %}
+{% block content %}
+    <h2>Новый опрос</h2>
+    <form method="post">
+        <label for="question">Вопрос:</label><br>
+        <input type="text" id="question" name="question" required size="60"><br><br>
+        <p>Варианты ответов (от 2 до 5):</p>
+        {% for i in range(1, 6) %}
+            <label for="option_{{ i }}">Вариант {{ i }}:</label>
+            <input type="text" id="option_{{ i }}" name="option_{{ i }}"><br>
+        {% endfor %}
+        <br>
+        <button type="submit">Создать опрос</button>
+    </form>
+{% endblock %}

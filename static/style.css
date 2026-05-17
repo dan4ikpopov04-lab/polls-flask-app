@@ -1,0 +1,9 @@
+body { font-family: Arial; background: #f4f4f4; margin:0; padding:0; }
+.container { width: 800px; margin: 20px auto; background: white; padding: 20px; border-radius: 5px; }
+header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ccc; padding-bottom: 10px; margin-bottom: 20px; }
+h1 a { text-decoration: none; color: #333; }
+button, input[type="submit"] { background: #5c8ac4; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px; }
+button:hover { background: #3a6aa0; }
+.flashes { background: #cae6f6; padding: 10px; list-style: none; border-radius: 3px; }
+ul { padding-left: 20px; }
+li { margin: 10px 0; }

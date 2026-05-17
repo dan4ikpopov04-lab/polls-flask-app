@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Голосование{% endblock %}
+{% block content %}
+    <h2>{{ poll.question }}</h2>
+    {% if voted %}
+        <p>Вы уже проголосовали в этом опросе.</p>
+        <p><a href="{{ url_for('results', poll_id=poll.id) }}">Посмотреть результаты</a></p>
+    {% else %}
+        <form method="post">
+            {% for opt in options %}
+                <label>
+                    <input type="radio" name="option" value="{{ opt.id }}" required>
+                    {{ opt.text }}
+                </label><br>
+            {% endfor %}
+            <br>
+            <button type="submit">Проголосовать</button>
+        </form>
+    {% endif %}
+    <p><a href="{{ url_for('index') }}">← К списку опросов</a></p>
+{% endblock %}
